@@ -1,0 +1,135 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #e9bed7;
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    perspective: 1000px;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: all 1s ease-in-out;
+}
+
+.envelope .front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #df9ae2;
+    border-radius: 5px;
+    z-index: 3;
+    transform-origin: top;
+    backface-visibility: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.envelope .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #f7aaf2;
+    border-radius: 5px;
+    z-index: 1;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.envelope .letter {
+    position: absolute;
+    width: 95%;
+    height: 95%;
+    background-color: white;
+    border-radius: 5px;
+    padding: 20px;
+    z-index: 2;
+    transform: translateY(0) rotateX(0deg);
+    opacity: 0;
+    transition: all 0.5s ease-in-out 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.letter h1 {
+    font-family: 'Dancing Script', cursive;
+    color: #b857b5;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+.letter p {
+    margin-bottom: 10px;
+    color: #555151;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.details {
+    margin: 15px 0;
+    padding: 10px;
+    background-color: #f1edf0;
+    border-radius: 5px;
+}
+
+.details p {
+    margin-bottom: 8px;
+}
+
+.details strong {
+    color: #df8ede;
+}
+
+.rsvp {
+    font-style: italic;
+    text-align: center;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+/* Estado abierto */
+.envelope.open {
+    transform: translateY(100px);
+}
+
+.envelope.open .front {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+    opacity: 1;
+    transform: translateY(-50px);
+    z-index: 4;
+}
+
+.confetti {
+    position: fixed;
+    top: -10px;
+    border-radius: 50%;
+    animation: confetti-fall linear forwards;
+    z-index: 1000;
+}
+
+@keyframes confetti-fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
